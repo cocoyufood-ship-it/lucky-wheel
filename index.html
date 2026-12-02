@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎡 今日好運轉一轉｜讓關心成為一種習慣</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF9',
+                        warmBeige: '#F7F1E8',
+                        coral: {
+                            50: '#FFF5F3',
+                            100: '#FFE8E3',
+                            400: '#FF856D',
+                            500: '#F26449',
+                            600: '#D94B30',
+                        },
+                        lineGreen: '#06C755',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(217, 138, 108, 0.15)',
+                        'wheel': '0 15px 40px -10px rgba(139, 90, 60, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF9;
+            color: #4A3B32;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* 暖心背景裝飾點點 */
+        .bg-warm-pattern {
+            background-image: radial-gradient(#F0DFC8 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+        }
+
+        /* 指針微震動畫 */
+        @keyframes pointerTick {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            40% { transform: translateX(-50%) rotate(-18deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+        .pointer-tick {
+            animation: pointerTick 0.14s ease-out;
+        }
+
+        /* 彈窗進場動畫 */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.88) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 中心按鈕呼吸光暈 */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(242, 100, 73, 0.5), 0 8px 20px rgba(217, 75, 48, 0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(242, 100, 73, 0), 0 8px 25px rgba(217, 75, 48, 0.45); }
+        }
+        .spin-btn-glow {
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F1E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DFC7B2;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-warm-pattern min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-amber-900/10 px-4 py-3">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🎡</span>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg text-amber-950 leading-tight">今日好運轉一轉</h1>
+                    <p class="text-[11px] text-amber-800/70 hidden sm:block">每天花30秒，讓關心成為一種習慣</p>
+                </div>
+            </div>
+
+            <!-- 功能切換按鈕群 -->
+            <div class="flex items-center gap-2">
+                <!-- 音效開關 -->
+                <button id="soundToggleBtn" onclick="toggleSound()" title="切換音效" class="p-2.5 rounded-full bg-warmBeige hover:bg-amber-200/70 text-amber-900 transition active:scale-95">
+                    <span id="soundIcon" class="text-base">🔊</span>
+                </button>
+
+                <!-- 前台 / 管理中心切換 -->
+                <button id="viewSwitchBtn" onclick="toggleAdminView()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-amber-900/5 hover:bg-amber-900/10 text-amber-950 font-medium text-xs sm:text-sm border border-amber-900/15 transition active:scale-95">
+                    <span id="viewSwitchIcon">⚙️</span>
+                    <span id="viewSwitchText">編輯轉盤內容</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-8">
+
+        <!-- ==================== 1. 轉盤前台視圖 ==================== -->
+        <section id="wheelFrontendView" class="space-y-6">
+            
+            <!-- 暖心標語卡片 -->
+            <div class="text-center space-y-1.5">
+                <div id="activeThemeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral-100 text-coral-600 text-xs font-bold tracking-wide">
+                    <span>✨</span>
+                    <span id="activeThemeNameDisplay">日常暖心關懷</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-amber-950 tracking-tight">今日好運，轉出好心情！</h2>
+                <p class="text-sm sm:text-base text-amber-800/80">每天花30秒，讓關心成為一種習慣。</p>
+            </div>
+
+            <!-- 轉盤主舞台容器 -->
+            <div class="relative flex flex-col items-center justify-center my-2">
+                <!-- 外框裝飾光環 -->
+                <div class="relative w-full max-w-[370px] sm:max-w-[430px] aspect-square flex items-center justify-center p-3 sm:p-4 rounded-full bg-gradient-to-b from-amber-100 to-orange-100 shadow-wheel border-4 border-white">
+                    
+                    <!-- 頂部幸運指針 -->
+                    <div id="wheelPointer" class="absolute -top-3 sm:-top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-md pointer-events-none origin-top">
+                        <svg width="42" height="50" viewBox="0 0 42 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 50C21 50 42 29.5 42 18C42 8.05887 32.598 0 21 0C9.40202 0 0 8.05887 0 18C0 29.5 21 50 21 50Z" fill="#F26449"/>
+                            <path d="M21 46C21 46 39 27.5 39 18C39 9.71573 30.9411 3 21 3C11.0589 3 3 9.71573 3 18C3 27.5 21 46 21 46Z" stroke="white" stroke-width="2.5"/>
+                            <circle cx="21" cy="17" r="6" fill="#FFFDF9"/>
+                        </svg>
+                    </div>
+
+                    <!-- HTML5 Canvas 12格轉盤 -->
+                    <div id="canvasWrapper" class="w-full h-full rounded-full overflow-hidden relative">
+                        <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- 中央「開始轉盤」按鈕 -->
+                    <button id="spinBtn" onclick="startSpin()" class="spin-btn-glow absolute z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-coral-400 to-coral-600 text-white font-black text-base sm:text-lg border-4 border-white flex flex-col items-center justify-center leading-tight cursor-pointer transition-transform active:scale-90 disabled:opacity-70 disabled:cursor-not-allowed">
+                        <span>開始</span>
+                        <span>轉盤</span>
+                    </button>
+                </div>
+
+                <!-- 快捷分享當前轉盤給好友按鈕 -->
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="copyShareWheelLink()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-amber-50 text-amber-900 font-medium text-xs sm:text-sm shadow-soft border border-amber-200/80 transition active:scale-95">
+                        <span>🔗</span>
+                        <span>分享此轉盤連結給好友玩</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 可收合的「📖 玩法說明」卡片 -->
+            <div class="bg-white/90 rounded-2xl border border-amber-900/10 shadow-soft overflow-hidden">
+                <button onclick="toggleHowToPlay()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-amber-50/50 transition">
+                    <span class="font-bold text-amber-950 text-sm sm:text-base flex items-center gap-2">
+                        <span>📖</span>
+                        <span>玩法說明｜5步驟傳遞日常溫暖</span>
+                    </span>
+                    <span id="howToPlayArrow" class="text-amber-700 text-sm transition-transform duration-200">▼</span>
+                </button>
+                <div id="howToPlayContent" class="px-5 pb-4 pt-1 border-t border-amber-900/5 text-xs sm:text-sm text-amber-900/85 space-y-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 pt-2">
+                        <div class="bg-warmBeige/70 p-2.5 rounded-xl flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1">
+                            <span class="w-6 h-6 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                            <span>點擊中央「開始轉盤」</span>
+                        </div>
+                        <div class="bg-warmBeige/70 p-2.5 rounded-xl flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1">
+                            <span class="w-6 h-6 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                            <span>等待幸運指針停下來</span>
+                        </div>
+                        <div class="bg-warmBeige/70 p-2.5 rounded-xl flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1">
+                            <span class="w-6 h-6 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                            <span>公布今日幸運互動內容</span>
+                        </div>
+                        <div class="bg-warmBeige/70 p-2.5 rounded-xl flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1">
+                            <span class="w-6 h-6 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                            <span>依照結果完成暖心小任務</span>
+                        </div>
+                        <div class="bg-warmBeige/70 p-2.5 rounded-xl flex sm:flex-col items-center sm:text-center gap-2.5 sm:gap-1">
+                            <span class="w-6 h-6 rounded-full bg-coral-500 text-white font-bold text-xs flex items-center justify-center shrink-0">5</span>
+                            <span>一鍵複製分享給 LINE 好友</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 轉盤內容管理中心 (後台視圖) ==================== -->
+        <section id="wheelAdminView" class="hidden space-y-6">
+            
+            <!-- 管理中心標題與返回鈕 -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-black text-amber-950 flex items-center gap-2">
+                        <span>🛠️</span>
+                        <span>轉盤內容管理中心</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-amber-800/75 mt-1">自由設定 12 格文字、Emoji 與配色，儲存後即可產生專屬連結分享到 LINE！</p>
+                </div>
+                <button onclick="toggleAdminView()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-warmBeige hover:bg-amber-200/70 text-amber-950 font-bold text-sm transition">
+                    ← 返回轉盤遊玩
+                </button>
+            </div>
+
+            <!-- 一鍵套用主題範本 & 自訂活動組合 -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-amber-900/10 space-y-4">
+                <h3 class="font-bold text-amber-950 text-base flex items-center gap-2">
+                    <span>🎨</span>
+                    <span>一鍵套用主題範本</span>
+                </h3>
+                
+                <!-- 內建三大主題按鈕 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <button onclick="applyBuiltInPreset('daily')" class="p-3 rounded-xl border-2 border-amber-200/80 hover:border-coral-400 bg-cream text-left transition group">
+                        <div class="font-bold text-sm text-amber-950 group-hover:text-coral-600">☀️ 日常暖心關懷</div>
+                        <div class="text-xs text-amber-800/70 mt-0.5">預設 12 種日常互動與問候</div>
+                    </button>
+                    <button onclick="applyBuiltInPreset('festival')" class="p-3 rounded-xl border-2 border-amber-200/80 hover:border-coral-400 bg-cream text-left transition group">
+                        <div class="font-bold text-sm text-amber-950 group-hover:text-coral-600">🏮 佳節問候與祝福</div>
+                        <div class="text-xs text-amber-800/70 mt-0.5">年節、中秋、端午聚會問候</div>
+                    </button>
+                    <button onclick="applyBuiltInPreset('service')" class="p-3 rounded-xl border-2 border-amber-200/80 hover:border-coral-400 bg-cream text-left transition group">
+                        <div class="font-bold text-sm text-amber-950 group-hover:text-coral-600">🤝 服務業客戶暖心回訪</div>
+                        <div class="text-xs text-amber-800/70 mt-0.5">不推銷的輕鬆關懷與驚喜</div>
+                    </button>
+                </div>
+
+                <!-- 儲存為自訂活動主題區 -->
+                <div class="pt-3 border-t border-amber-900/10 space-y-3">
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="customPresetNameInput" type="text" placeholder="輸入新活動名稱（例如：母親節感恩轉盤）" class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-amber-900/15 text-sm focus:outline-none focus:border-coral-500">
+                        <button onclick="saveCurrentAsCustomPreset()" class="px-4 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white font-bold text-sm transition shrink-0">
+                            ＋ 儲存目前設定為新主題
+                        </button>
+                    </div>
+                    <!-- 已儲存的自訂主題清單 -->
+                    <div id="savedCustomPresetsContainer" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- 12格逐一編輯列表 -->
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-amber-900/10 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-amber-950 text-base flex items-center gap-2">
+                        <span>📝</span>
+                        <span>12 格轉盤內容編輯</span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shuffleColors()" class="px-3 py-1.5 rounded-lg bg-warmBeige hover:bg-amber-200/70 text-amber-900 text-xs font-bold transition">
+                            🎲 隨機柔和配色
+                        </button>
+                        <button onclick="resetToDefault()" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition">
+                            ↺ 恢復預設
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 12 格表單容器 -->
+                <div id="segmentsEditorList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- 由 JavaScript 動態渲染 12 格編輯卡片 -->
+                </div>
+            </div>
+
+            <!-- 底部儲存與分享動作列 -->
+            <div class="sticky bottom-3 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-lg border border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button onclick="copyShareWheelLink()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-warmBeige hover:bg-amber-200 text-amber-950 font-bold text-sm flex items-center justify-center gap-2 transition">
+                    <span>🔗</span>
+                    <span>產生並複製專屬分享連結</span>
+                </button>
+                <button onclick="saveAndApplyChanges()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-600 hover:to-coral-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+                    <span>✅</span>
+                    <span>儲存並套用到轉盤</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-5 px-4 text-xs text-amber-800/60">
+        <p>🎡 今日好運轉一轉｜用一點點日常儀式感，拉近彼此的距離</p>
+    </footer>
+
+    <!-- ==================== 3. 中獎結果暖心彈窗 (Result Modal) ==================== -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-amber-950/50 backdrop-blur-sm">
+        <div class="modal-animate bg-cream w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-white relative text-center space-y-5">
+            
+            <!-- 關閉按鈕 -->
+            <button onclick="closeResultModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-amber-900/5 hover:bg-amber-900/10 text-amber-900 flex items-center justify-center text-sm font-bold transition">
+                ✕
+            </button>
+
+            <!-- 頂部標籤 -->
+            <div class="inline-block px-3.5 py-1 rounded-full bg-coral-100 text-coral-600 text-xs font-bold">
+                🎉 今日好運結果出爐
+            </div>
+
+            <!-- 抽中圖示與標題 -->
+            <div class="space-y-2">
+                <div id="modalEmoji" class="text-6xl sm:text-7xl py-1 drop-shadow-sm">☀️</div>
+                <h3 id="modalTitle" class="text-2xl sm:text-3xl font-black text-amber-950">今日祝福</h3>
+            </div>
+
+            <!-- 暖心任務內容框 -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-900/10 shadow-inner space-y-1.5">
+                <div class="text-xs font-bold text-coral-500 tracking-wider">✨ 今日暖心小任務</div>
+                <p id="modalDesc" class="text-base sm:text-lg font-medium text-amber-950 leading-relaxed">
+                    送你一句暖心祝福，願你今天一切順心如意！
+                </p>
+            </div>
+
+            <!-- 互動按鈕群：LINE 一鍵複製分享 & 再轉一次 -->
+            <div class="space-y-2.5 pt-1">
+                <button onclick="copyLineShareMessage()" class="w-full py-3.5 px-5 rounded-2xl bg-lineGreen hover:brightness-105 text-white font-bold text-base shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                    <span>一鍵複製分享給 LINE 好友</span>
+                </button>
+                <button onclick="closeResultModal()" class="w-full py-2.5 px-4 rounded-xl bg-warmBeige hover:bg-amber-200/70 text-amber-900 font-bold text-sm transition">
+                    再轉一次好運
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. 輕量提示吐司 (Toast Notification) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div id="toastMsg" class="bg-amber-950/95 text-cream px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+            ✅ 已複製到剪貼簿！
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 邏輯區 ==================== -->
+    <script>
+        // 1. 和諧溫馨色票庫 (12色循環)
+        const PASTEL_PALETTE = [
+            '#FFE3D8', '#FFF1D0', '#E2F3E4', '#DDF0FA',
+            '#F3E5F5', '#FFE8EC', '#FCE4EC', '#FFF8E1',
+            '#E0F2F1', '#E8EAF6', '#FBE9E7', '#F1F8E9'
+        ];
+
+        // 常用暖心 Emoji 快捷列
+        const QUICK_EMOJIS = ['☀️', '💌', '🌷', '😊', '📞', '☕', '🎁', '❤️', '🌈', '🍀', '🤝', '✨', '🏮', '🍵', '🎉', '🌸', '🍰', '🌟'];
+
+        // 2. 內建三大主題範本
+        const BUILT_IN_PRESETS = {
+            daily: {
+                name: '日常暖心關懷',
+                segments: [
+                    { emoji: '☀️', title: '今日祝福', desc: '送你一句暖心祝福，願你今天事事順心、充滿好能量！', color: '#FFE3D8' },
+                    { emoji: '💌', title: '傳遞關心', desc: '傳一則簡短訊息給想念的人，告訴他「最近好嗎？想到你了！」', color: '#FFF1D0' },
+                    { emoji: '🌷', title: '感恩時刻', desc: '靜下心說出今天感謝的一件事或一個人，讓好運自然靠近。', color: '#E2F3E4' },
+                    { emoji: '😊', title: '微笑任務', desc: '今天對遇見的人多給三個真誠的微笑，快樂是會傳染的！', color: '#DDF0FA' },
+                    { emoji: '📞', title: '打聲招呼', desc: '花一分鐘打通電話或語音問候一位朋友，聽聽彼此的聲音。', color: '#F3E5F5' },
+                    { emoji: '☕', title: '生活分享', desc: '分享一張最近喜歡的美食、咖啡或風景照給好友吧！', color: '#FFE8EC' },
+                    { emoji: '🎁', title: '幸運小禮', desc: '獲得一份專屬驚喜祝福！今天也別忘了犒賞辛苦的自己喔。', color: '#FCE4EC' },
+                    { emoji: '❤️', title: '愛的傳遞', desc: '對家人或重要的人說聲「謝謝有你」，把愛大聲說出口。', color: '#FFF8E1' },
+                    { emoji: '🌈', title: '心情測驗', desc: '用一種顏色或天氣形容今天的心情，並分享給好友猜猜看！', color: '#E0F2F1' },
+                    { emoji: '🍀', title: '好運加倍', desc: '在心裡寫下一個近期小願望，相信美好的事情正在發生。', color: '#E8EAF6' },
+                    { emoji: '🤝', title: '友誼連線', desc: '聯繫一位好久不見的老朋友，聊聊近況重新連線吧！', color: '#FBE9E7' },
+                    { emoji: '✨', title: '平安喜樂', desc: '送給自己一句鼓勵：「你已經做得很好了，願你平安喜樂！」', color: '#F1F8E9' }
+                ]
+            },
+            festival: {
+                name: '佳節問候與祝福',
+                segments: [
+                    { emoji: '🏮', title: '團圓安康', desc: '佳節愉快！祝福你與家人團圓美滿、身體健康平安。', color: '#FFE3D8' },
+                    { emoji: '🍵', title: '暖心茶點', desc: '泡杯好茶配點心，享受悠閒的節日時光，也別忘了一起分享！', color: '#FFF1D0' },
+                    { emoji: '🧧', title: '祝福紅包', desc: '收到一份滿滿的電子好運紅包，祝你財源滾滾、好運連連！', color: '#FFE8EC' },
+                    { emoji: '😊', title: '節日微笑', desc: '拍一張開心的節日自拍或美食照，傳給親友報平安吧！', color: '#DDF0FA' },
+                    { emoji: '🌸', title: '花開富貴', desc: '願你的生活如花朵般綻放，每天都有值得慶祝的小確幸。', color: '#F3E5F5' },
+                    { emoji: '📞', title: '越洋問候', desc: '傳個語音祝福給遠方的親友，讓距離不再遙遠。', color: '#E2F3E4' },
+                    { emoji: '🍰', title: '甜蜜分享', desc: '推薦一樣你最愛的應景美食給好友，一起分享節日美味！', color: '#FCE4EC' },
+                    { emoji: '🌟', title: '心想事成', desc: '許下一個新的節日心願，祝福你今年所有計畫都能順利達成！', color: '#FFF8E1' },
+                    { emoji: '💌', title: '暖心賀卡', desc: '挑選一張喜歡的貼圖傳給好友，送上最真摯的過節問候。', color: '#E0F2F1' },
+                    { emoji: '🍀', title: '福氣滿滿', desc: '好運降臨！今天做任何事情都會有貴人相助、順風順水。', color: '#E8EAF6' },
+                    { emoji: '🤝', title: '相約聚聚', desc: '找一位好久沒見的朋友，約定下次一起吃飯喝咖啡的時間！', color: '#FBE9E7' },
+                    { emoji: '✨', title: '歲歲平安', desc: '誠摯祝福你與摯愛的家人，歲歲年年平安喜樂、萬事勝意！', color: '#F1F8E9' }
+                ]
+            },
+            service: {
+                name: '服務業客戶暖心回訪',
+                segments: [
+                    { emoji: '☀️', title: '近況關心', desc: '好久不見！最近天氣變化大，記得多補充水分、照顧好自己喔！', color: '#FFE3D8' },
+                    { emoji: '🎁', title: '專屬小驚喜', desc: '感謝您的支持！下次見面或聯繫時，為您準備一份貼心小禮喔！', color: '#FFF1D0' },
+                    { emoji: '💡', title: '生活靈感', desc: '分享一個實用的生活小撇步給你，讓日常變得更輕鬆愉快！', color: '#E2F3E4' },
+                    { emoji: '☕', title: '舒壓時刻', desc: '忙碌之餘別忘了喘口氣，喝杯喜歡的飲料放鬆一下吧！', color: '#DDF0FA' },
+                    { emoji: '❤️', title: '感謝有你', desc: '能為您與家人服務是我們的榮幸，由衷感謝一路以來的信任！', color: '#FFE8EC' },
+                    { emoji: '🌈', title: '好心情分享', desc: '今天過得還順利嗎？歡迎隨時跟我分享生活中的開心大小事！', color: '#F3E5F5' },
+                    { emoji: '🌷', title: '居家溫馨', desc: '祝福您與家人在家中每一天都充滿歡笑與溫暖。', color: '#FCE4EC' },
+                    { emoji: '📞', title: '隨時都在', desc: '有任何需要協助或諮詢的地方，歡迎隨時傳訊息找我聊聊喔！', color: '#FFF8E1' },
+                    { emoji: '🍀', title: '幸運眷顧', desc: '今天是您的幸運日！祝福您在工作與生活上都收穫滿滿。', color: '#E0F2F1' },
+                    { emoji: '🍰', title: '下午茶推薦', desc: '最近有發現什麼好吃的口袋名單嗎？歡迎推薦給我喔！', color: '#E8EAF6' },
+                    { emoji: '🤝', title: '長久陪伴', desc: '像老朋友一樣的陪伴，無論何時都祝福您一切安好。', color: '#FBE9E7' },
+                    { emoji: '✨', title: '順心如意', desc: '送上最誠摯的祝福，願您與家人平安健康、順心如意！', color: '#F1F8E9' }
+                ]
+            }
+        };
+
+        // 3. 應用程式狀態 (State)
+        let appState = {
+            themeName: '日常暖心關懷',
+            segments: JSON.parse(JSON.stringify(BUILT_IN_PRESETS.daily.segments)),
+            customPresets: []
+        };
+
+        // 轉盤物理與動畫變數
+        let currentRotation = 0; // 單位：弧度 (radians)
+        let isSpinning = false;
+        let lastSelectedSegment = null;
+        let soundEnabled = true;
+        let audioCtx = null;
+        let lastTickIndex = -1;
+
+        const STORAGE_KEY = 'lucky_wheel_tw_v1';
+
+        // 4. 初始化載入
+        window.addEventListener('DOMContentLoaded', () => {
+            loadInitialData();
+            setupCanvasResize();
+            renderAdminEditor();
+            renderCustomPresetsList();
+        });
+
+        // 載入順序：優先檢查 URL Hash 分享參數 -> 其次檢查 localStorage -> 最後使用預設值
+        function loadInitialData() {
+            try {
+                // 先讀取 localStorage 中的自訂主題庫與設定
+                const savedRaw = localStorage.getItem(STORAGE_KEY);
+                if (savedRaw) {
+                    const parsed = JSON.parse(savedRaw);
+                    if (parsed.segments && parsed.segments.length === 12) {
+                        appState.themeName = parsed.themeName || '日常暖心關懷';
+                        appState.segments = parsed.segments;
+                    }
+                    if (Array.isArray(parsed.customPresets)) {
+                        appState.customPresets = parsed.customPresets;
+                    }
+                }
+
+                // 檢查網址是否帶有分享的轉盤設定 (#data=...)
+                const hash = window.location.hash;
+                if (hash && hash.startsWith('#data=')) {
+                    const encoded = hash.slice(6);
+                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
+                    const sharedData = JSON.parse(jsonStr);
+                    if (sharedData && Array.isArray(sharedData.segments) && sharedData.segments.length === 12) {
+                        appState.themeName = sharedData.themeName || '好友分享的幸運轉盤';
+                        appState.segments = sharedData.segments;
+                        showToast('✨ 已載入好友分享的專屬轉盤內容！');
+                    }
+                }
+            } catch (e) {
+                console.warn('載入設定時發生異常，使用預設轉盤:', e);
+            }
+            updateHeaderThemeBadge();
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('儲存失敗:', e);
+            }
+        }
+
+        function updateHeaderThemeBadge() {
+            document.getElementById('activeThemeNameDisplay').textContent = appState.themeName;
+        }
+
+        // 5. Web Audio API 合成音效 (無需外部音檔)
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            showToast(soundEnabled ? '🔊 已開啟轉盤音效' : '🔇 已靜音');
+        }
+
+        // 轉盤指針經過格線的清脆滴答聲
+        function playTickSound() {
+            if (!soundEnabled) return;
+            initAudioContext();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.045);
+
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        // 中獎時的溫暖和弦鈴聲
+        function playCelebrationSound() {
+            if (!soundEnabled) return;
+            initAudioContext();
+            if (!audioCtx) return;
+
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const startTime = audioCtx.currentTime + idx * 0.09;
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.linearRampToValueAtTime(0.2, startTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.55);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.6);
+            });
+        }
+
+        // 6. 響應式 Canvas 轉盤繪製
+        function setupCanvasResize() {
+            const resizeObserver = new ResizeObserver(() => {
+                drawWheel();
+            });
+            const wrapper = document.getElementById('canvasWrapper');
+            if (wrapper) {
+                resizeObserver.observe(wrapper);
+            }
+            window.addEventListener('resize', drawWheel);
+            drawWheel();
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            const wrapper = document.getElementById('canvasWrapper');
+            if (!canvas || !wrapper) return;
+
+            const rect = wrapper.getBoundingClientRect();
+            const size = Math.max(rect.width, 280);
+            const dpr = window.devicePixelRatio || 1;
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size / 2 - 4;
+            const numSegments = 12;
+            const arcAngle = (Math.PI * 2) / numSegments;
+
+            ctx.clearRect(0, 0, size, size);
+
+            // 繪製 12 個扇形
+            for (let i = 0; i < numSegments; i++) {
+                const seg = appState.segments[i];
+                const startAngle = currentRotation + i * arcAngle;
+                const endAngle = startAngle + arcAngle;
+
+                // 扇形填色
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = seg.color || PASTEL_PALETTE[i % PASTEL_PALETTE.length];
+                ctx.fill();
+
+                // 扇形白色分隔線
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // 繪製扇形內的 Emoji 與文字
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + arcAngle / 2);
+
+                // 繪製外圈 Emoji
+                const emojiRadius = radius * 0.77;
+                ctx.font = `${Math.round(size * 0.062)}px "Noto Sans TC", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(seg.emoji || '✨', emojiRadius, 0);
+
+                // 繪製標題文字 (沿半徑方向排列，清晰易讀)
+                const titleRadius = radius * 0.49;
+                ctx.fillStyle = '#4A3B32';
+                const fontSize = Math.max(11, Math.round(size * 0.034));
+                ctx.font = `700 ${fontSize}px "Noto Sans TC", sans-serif`;
+                
+                // 限制標題顯示長度避免超出格線
+                let displayTitle = (seg.title || '').trim();
+                if (displayTitle.length > 5) {
+                    displayTitle = displayTitle.slice(0, 5) + '…';
+                }
+                ctx.fillText(displayTitle, titleRadius, 1);
+
+                ctx.restore();
+            }
+
+            // 外圈暖金細邊框
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+        }
+
+        // 7. 物理減速旋轉邏輯
+        function startSpin() {
+            if (isSpinning) return;
+            isSpinning = true;
+
+            initAudioContext();
+            const spinBtn = document.getElementById('spinBtn');
+            spinBtn.disabled = true;
+
+            // 隨機決定旋轉總圈數 (6 ~ 9 圈) + 隨機最終角度
+            const extraSpins = 6 + Math.random() * 3;
+            const randomOffset = Math.random() * Math.PI * 2;
+            const totalTargetRotation = currentRotation + extraSpins * Math.PI * 2 + randomOffset;
+
+            const startRotation = currentRotation;
+            const duration = 4600; // 4.6 秒優雅減速
+            const startTime = performance.now();
+            const arcAngle = (Math.PI * 2) / 12;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Ease-out quintic 緩動公式，模擬真實轉盤自然阻力停止
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                currentRotation = startRotation + (totalTargetRotation - startRotation) * easeOut;
+
+                drawWheel();
+
+                // 計算目前指針 (頂部 -PI/2 位置) 所指的格子索引，觸發滴答音效與指針震動
+                const pointerAngle = (Math.PI * 1.5 - (currentRotation % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2);
+                const currentIndex = Math.floor(pointerAngle / arcAngle) % 12;
+
+                if (currentIndex !== lastTickIndex) {
+                    lastTickIndex = currentIndex;
+                    playTickSound();
+                    triggerPointerAnimation();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    lastSelectedSegment = appState.segments[currentIndex];
+                    playCelebrationSound();
+                    setTimeout(() => {
+                        openResultModal(lastSelectedSegment);
+                    }, 280);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function triggerPointerAnimation() {
+            const pointer = document.getElementById('wheelPointer');
+            pointer.classList.remove('pointer-tick');
+            void pointer.offsetWidth; // 強制重繪重啟動畫
+            pointer.classList.add('pointer-tick');
+        }
+
+        // 8. 結果彈窗與 LINE 分享訊息複製
+        function openResultModal(segment) {
+            if (!segment) return;
+            document.getElementById('modalEmoji').textContent = segment.emoji;
+            document.getElementById('modalTitle').textContent = segment.title;
+            document.getElementById('modalDesc').textContent = segment.desc;
+
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyLineShareMessage() {
+            if (!lastSelectedSegment) return;
+            const shareUrl = window.location.href;
+            const text = `🎡 我剛在【今日好運轉一轉】抽到了「${lastSelectedSegment.emoji} ${lastSelectedSegment.title}」：\n${lastSelectedSegment.desc}\n\n也把今日好運與好心情分享給你～點這裡一起轉轉看 👉 ${shareUrl}`;
+            
+            copyTextToClipboard(text, '💚 已複製 LINE 祝福訊息！快去貼給好友吧');
+        }
+
+        function copyShareWheelLink() {
+            const shareUrl = generateShareableUrl();
+            const text = `🎡 邀請你一起玩【今日好運轉一轉】（${appState.themeName}）！每天花30秒轉出今日好心情 👉 ${shareUrl}`;
+            copyTextToClipboard(text, '🔗 已複製專屬轉盤連結！可直接貼到 LINE 分享');
+        }
+
+        // 將當前 12 格設定壓縮編碼進 URL Hash，讓好友打開連結就能看到一模一樣的客製轉盤
+        function generateShareableUrl() {
+            try {
+                const payload = {
+                    themeName: appState.themeName,
+                    segments: appState.segments
+                };
+                const jsonStr = JSON.stringify(payload);
+                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+                const baseUrl = window.location.href.split('#')[0];
+                return `${baseUrl}#data=${encoded}`;
+            } catch (e) {
+                return window.location.href;
+            }
+        }
+
+        // 相容 iframe 與 LINE 內建瀏覽器的剪貼簿複製函式
+        function copyTextToClipboard(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('⚠️ 複製失敗，請手動選取複製');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 9. 前台 / 管理中心切換與玩法說明收合
+        function toggleAdminView() {
+            if (isSpinning) return;
+            const frontend = document.getElementById('wheelFrontendView');
+            const admin = document.getElementById('wheelAdminView');
+            const switchIcon = document.getElementById('viewSwitchIcon');
+            const switchText = document.getElementById('viewSwitchText');
+
+            const isFrontendVisible = !frontend.classList.contains('hidden');
+            if (isFrontendVisible) {
+                frontend.classList.add('hidden');
+                admin.classList.remove('hidden');
+                switchIcon.textContent = '🎡';
+                switchText.textContent = '返回轉盤';
+                renderAdminEditor();
+            } else {
+                admin.classList.add('hidden');
+                frontend.classList.remove('hidden');
+                switchIcon.textContent = '⚙️';
+                switchText.textContent = '編輯轉盤內容';
+                drawWheel();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleHowToPlay() {
+            const content = document.getElementById('howToPlayContent');
+            const arrow = document.getElementById('howToPlayArrow');
+            content.classList.toggle('hidden');
+            arrow.style.transform = content.classList.contains('hidden') ? 'rotate(-90deg)' : 'rotate(0deg)';
+        }
+
+        // 10. 轉盤內容管理中心渲染與操作
+        function renderAdminEditor() {
+            const container = document.getElementById('segmentsEditorList');
+            container.innerHTML = '';
+
+            appState.segments.forEach((seg, idx) => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-cream border border-amber-900/10 space-y-2.5 transition hover:border-coral-400/60';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-900 text-white text-xs font-bold">
+                            ${idx + 1}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <label class="text-xs text-amber-800/70">底色</label>
+                            <input type="color" id="seg-color-${idx}" value="${seg.color}" class="w-7 h-7 rounded-lg cursor-pointer border border-amber-900/20 bg-transparent">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <div class="w-16 shrink-0">
+                            <label class="block text-[11px] font-bold text-amber-900/70 mb-1">圖示</label>
+                            <input type="text" id="seg-emoji-${idx}" value="${seg.emoji}" maxlength="4" class="w-full text-center text-xl py-1.5 rounded-xl bg-white border border-amber-900/15 focus:outline-none focus:border-coral-500">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-[11px] font-bold text-amber-900/70 mb-1">格子標題（建議 4~5 字）</label>
+                            <input type="text" id="seg-title-${idx}" value="${escapeHtml(seg.title)}" maxlength="12" class="w-full px-3 py-1.5 rounded-xl bg-white border border-amber-900/15 text-sm font-bold text-amber-950 focus:outline-none focus:border-coral-500">
+                        </div>
+                    </div>
+
+                    <!-- 快捷 Emoji 選擇列 -->
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                        ${QUICK_EMOJIS.slice(0, 10).map(em => `
+                            <button type="button" onclick="setSegmentEmoji(${idx}, '${em}')" class="w-6 h-6 rounded hover:bg-amber-200/60 text-xs flex items-center justify-center transition">
+                                ${em}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-amber-900/70 mb-1">互動任務 / 暖心祝福內容</label>
+                        <textarea id="seg-desc-${idx}" rows="2" class="w-full px-3 py-1.5 rounded-xl bg-white border border-amber-900/15 text-xs sm:text-sm text-amber-900 focus:outline-none focus:border-coral-500 resize-none">${escapeHtml(seg.desc)}</textarea>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setSegmentEmoji(idx, emoji) {
+            const input = document.getElementById(`seg-emoji-${idx}`);
+            if (input) input.value = emoji;
+        }
+
+        // 讀取表單上的最新編輯內容
+        function collectFormSegments() {
+            const updated = [];
+            for (let i = 0; i < 12; i++) {
+                const emoji = (document.getElementById(`seg-emoji-${i}`).value || '✨').trim();
+                const title = (document.getElementById(`seg-title-${i}`).value || `第${i + 1}格`).trim();
+                const desc = (document.getElementById(`seg-desc-${i}`).value || '祝你今天好運連連！').trim();
+                const color = document.getElementById(`seg-color-${i}`).value || PASTEL_PALETTE[i % PASTEL_PALETTE.length];
+                updated.push({ emoji, title, desc, color });
+            }
+            return updated;
+        }
+
+        function saveAndApplyChanges() {
+            appState.segments = collectFormSegments();
+            saveToLocalStorage();
+            updateHeaderThemeBadge();
+            // 同步更新網址 Hash 方便隨時分享
+            const newUrl = generateShareableUrl();
+            window.history.replaceState(null, '', newUrl);
+            
+            showToast('✅ 已儲存並套用最新轉盤設定！');
+            toggleAdminView();
+        }
+
+        function applyBuiltInPreset(key) {
+            const preset = BUILT_IN_PRESETS[key];
+            if (!preset) return;
+            appState.themeName = preset.name;
+            appState.segments = JSON.parse(JSON.stringify(preset.segments));
+            saveToLocalStorage();
+            updateHeaderThemeBadge();
+            renderAdminEditor();
+            drawWheel();
+            showToast(`🎨 已套用主題「${preset.name}」`);
+        }
+
+        function saveCurrentAsCustomPreset() {
+            const nameInput = document.getElementById('customPresetNameInput');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast('⚠️ 請先輸入新活動主題名稱');
+                nameInput.focus();
+                return;
+            }
+
+            const currentSegments = collectFormSegments();
+            appState.themeName = name;
+            appState.segments = currentSegments;
+
+            // 若同名則覆蓋，否則新增
+            const existingIdx = appState.customPresets.findIndex(p => p.name === name);
+            const newPreset = { name, segments: JSON.parse(JSON.stringify(currentSegments)) };
+            if (existingIdx >= 0) {
+                appState.customPresets[existingIdx] = newPreset;
+            } else {
+                appState.customPresets.push(newPreset);
+            }
+
+            nameInput.value = '';
+            saveToLocalStorage();
+            updateHeaderThemeBadge();
+            renderCustomPresetsList();
+            showToast(`💾 已儲存自訂主題「${name}」`);
+        }
+
+        function renderCustomPresetsList() {
+            const container = document.getElementById('savedCustomPresetsContainer');
+            container.innerHTML = '';
+
+            if (appState.customPresets.length === 0) {
+                container.innerHTML = '<span class="text-xs text-amber-800/50">尚未儲存自訂活動組合，上方輸入名稱即可建立專屬主題。</span>';
+                return;
+            }
+
+            appState.customPresets.forEach((preset, idx) => {
+                const badge = document.createElement('div');
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-coral-50 border border-coral-200 text-xs font-bold text-coral-600';
+                badge.innerHTML = `
+                    <button type="button" onclick="loadCustomPreset(${idx})" class="hover:underline">📌 ${escapeHtml(preset.name)}</button>
+                    <button type="button" onclick="deleteCustomPreset(${idx})" title="刪除此主題" class="ml-1 text-coral-400 hover:text-red-600">✕</button>
+                `;
+                container.appendChild(badge);
+            });
+        }
+
+        function loadCustomPreset(idx) {
+            const preset = appState.customPresets[idx];
+            if (!preset) return;
+            appState.themeName = preset.name;
+            appState.segments = JSON.parse(JSON.stringify(preset.segments));
+            saveToLocalStorage();
+            updateHeaderThemeBadge();
+            renderAdminEditor();
+            drawWheel();
+            showToast(`✨ 已切換至「${preset.name}」`);
+        }
+
+        function deleteCustomPreset(idx) {
+            appState.customPresets.splice(idx, 1);
+            saveToLocalStorage();
+            renderCustomPresetsList();
+            showToast('🗑️ 已刪除該自訂主題');
+        }
+
+        function shuffleColors() {
+            const shuffled = [...PASTEL_PALETTE].sort(() => Math.random() - 0.5);
+            for (let i = 0; i < 12; i++) {
+                const colorInput = document.getElementById(`seg-color-${i}`);
+                if (colorInput) colorInput.value = shuffled[i % shuffled.length];
+            }
+            showToast('🎲 已重新搭配柔和色系，記得點擊下方儲存喔！');
+        }
+
+        function resetToDefault() {
+            appState.themeName = BUILT_IN_PRESETS.daily.name;
+            appState.segments = JSON.parse(JSON.stringify(BUILT_IN_PRESETS.daily.segments));
+            saveToLocalStorage();
+            updateHeaderThemeBadge();
+            renderAdminEditor();
+            drawWheel();
+            window.history.replaceState(null, '', window.location.href.split('#')[0]);
+            showToast('↺ 已恢復為預設 12 格暖心內容');
+        }
+
+        // 11. 輔助工具函式
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
